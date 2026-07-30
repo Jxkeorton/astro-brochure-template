@@ -1,0 +1,64 @@
+---
+import Icon from '../Icon.astro';
+import Eyebrow from '../Eyebrow.astro';
+import Button from '../Button.astro';
+
+interface Props {
+  pricing: {
+    eyebrow: string;
+    heading: string;
+    subheading: string;
+    tiers: {
+      name: string;
+      price: string;
+      period: string;
+      description: string;
+      features: string[];
+      cta: string;
+      highlighted?: boolean;
+    }[];
+  };
+}
+
+const { pricing } = Astro.props;
+---
+<section class="py-[clamp(3rem,8vw,6rem)] bg-gradient-to-b from-bg to-surface-alt" id="pricing">
+  <div class="mx-auto w-full max-w-maxw px-[clamp(1.1rem,4vw,2.5rem)]">
+    <div class="max-w-[640px] mb-10 mx-auto text-center">
+      <Eyebrow center><Icon name="star" /> {pricing.eyebrow}</Eyebrow>
+      <h2 class="text-[clamp(1.8rem,4vw,2.6rem)] text-primary-darker">{pricing.heading}</h2>
+      <p class="text-text-muted text-[1.05rem] m-0">{pricing.subheading}</p>
+    </div>
+
+    <div
+      class="grid gap-[1.5rem] max-w-[820px] mx-auto max-[620px]:grid-cols-1"
+      style={`grid-template-columns: repeat(${pricing.tiers.length}, minmax(0, 1fr));`}
+    >
+      {pricing.tiers.map((tier) => (
+        <div
+          class:list={[
+            'relative bg-white rounded-card-lg px-[1.8rem] py-8 flex flex-col',
+            tier.highlighted
+              ? 'border-2 border-accent-2 shadow-card-lg'
+              : 'border border-border shadow-card',
+          ]}
+        >
+          {tier.highlighted && (
+            <span class="absolute -top-[13px] left-[1.8rem] bg-accent-2 text-[#5a4410] text-[0.72rem] font-bold tracking-[0.06em] uppercase px-[0.8rem] py-[0.3rem] rounded-full">Most popular</span>
+          )}
+          <span class="text-[0.8rem] font-bold tracking-[0.12em] uppercase text-accent">{tier.name}</span>
+          <div class="font-head text-[3rem] font-bold text-primary-darker leading-none mt-[0.4rem] mb-[0.2rem] flex items-baseline gap-[0.15rem]">
+            <span class="text-[1.6rem]">$</span>{tier.price}<small class="text-[0.95rem] font-medium text-text-muted font-body ml-[0.2rem]">{tier.period}</small>
+          </div>
+          <p class="text-text-muted text-[0.95rem]">{tier.description}</p>
+          <ul class="list-none p-0 mt-[0.4rem] mb-6 grid gap-[0.5rem]">
+            {tier.features.map((f) => (
+              <li class="flex items-center gap-[0.5rem] text-[0.95rem]"><Icon name="check" class="text-accent text-base mt-[0.2rem]" /> {f}</li>
+            ))}
+          </ul>
+          <Button variant={tier.highlighted ? 'accent' : 'ghost'} href="#contact" class="mt-auto justify-center">{tier.cta}</Button>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,33 @@
+---
+interface Props {
+  variant?: 'default' | 'accent' | 'ghost';
+  onHero?: boolean;
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  class?: string;
+  target?: string;
+  rel?: string;
+  [key: string]: any;
+}
+
+const { variant = 'default', onHero = false, href, type, class: className = '', ...rest } = Astro.props;
+
+const base =
+  'inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-semibold text-[0.98rem] no-underline border-none cursor-pointer transition-[transform,box-shadow,background] duration-150 ease-out hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0';
+
+const variants: Record<'default' | 'accent' | 'ghost', string> = {
+  default:
+    'bg-primary text-white shadow-[0_8px_20px_-10px_rgba(13,106,140,0.7)] hover:shadow-[0_14px_26px_-12px_rgba(13,106,140,0.8)]',
+  accent: 'bg-accent-2 text-[#5a4410] shadow-[0_8px_20px_-10px_rgba(233,185,73,0.8)] hover:shadow-[0_14px_26px_-12px_rgba(233,185,73,0.9)]',
+  ghost: onHero
+    ? 'bg-transparent text-white border-[1.5px] border-white/80 shadow-none hover:bg-white hover:text-primary-darker hover:border-white'
+    : 'bg-transparent text-primary border-[1.5px] border-primary shadow-none hover:bg-primary hover:text-white',
+};
+
+const classes = `${base} ${variants[variant]} ${className}`;
+const Tag = href ? 'a' : 'button';
+---
+
+<Tag class={classes} href={href} type={!href ? type ?? 'button' : undefined} {...rest}>
+  <slot />
+</Tag>

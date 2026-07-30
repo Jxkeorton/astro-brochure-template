@@ -1,0 +1,47 @@
+---
+import Icon from '../Icon.astro';
+import Eyebrow from '../Eyebrow.astro';
+
+interface Props {
+  site: {
+    name: string;
+    about: {
+      eyebrow: string;
+      heading: string;
+      intro: string;
+      image: string;
+      imageCaption: string;
+      features: string[];
+    };
+  };
+}
+
+const { site } = Astro.props;
+const { about } = site;
+---
+<section class="py-[clamp(3rem,8vw,6rem)]" id="about">
+  <div class="mx-auto w-full max-w-maxw px-[clamp(1.1rem,4vw,2.5rem)] grid grid-cols-[1.05fr_0.95fr] gap-[clamp(2rem,5vw,4rem)] items-center max-[860px]:grid-cols-1">
+    <div>
+      <Eyebrow><Icon name="star" /> {about.eyebrow}</Eyebrow>
+      <h2>{about.heading}</h2>
+      <p>{about.intro}</p>
+      <ul class="list-none p-0 mt-[1.4rem] grid grid-cols-2 gap-[0.5rem_1.2rem] max-[860px]:grid-cols-1">
+        {about.features.map((f) => (
+          <li class="flex items-start gap-[0.5rem] text-[0.95rem]">
+            <Icon name="check" class="text-accent text-base mt-[0.2rem]" /> {f}
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <img
+        src={about.image}
+        alt={`${site.name}`}
+        class="w-full rounded-card-lg shadow-card-lg aspect-[16/10] object-cover"
+      />
+      <p class="flex items-center gap-[0.4rem] text-[0.88rem] text-text-muted mt-[0.9rem]">
+        <Icon name="pin" class="text-accent" /> {about.imageCaption}
+      </p>
+    </div>
+  </div>
+</section>

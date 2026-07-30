@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/sections/Nav.astro';
+import Hero from '../components/sections/Hero.astro';
+import Facts from '../components/sections/Facts.astro';
+import About from '../components/sections/About.astro';
+import Pricing from '../components/sections/Pricing.astro';
+import LocationSection from '../components/sections/LocationSection.astro';
+import ContactForm from '../components/sections/ContactForm.astro';
+import Footer from '../components/sections/Footer.astro';
+import { site, pricing } from '../data/site.js';
+
+export const prerender = false;
+
+const mapEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(site.location.mapQuery)}&z=15&output=embed`;
+const contactStatus = Astro.url.searchParams.get('sent');
+---
+<Base title={`${site.name} — ${site.tagline}`}>
+  <Nav siteName={site.name} navLinks={site.nav} />
+
+  <Hero site={site} />
+
+  <Facts facts={site.facts} />
+
+  <About site={site} />
+
+  <Pricing pricing={pricing} />
+
+  <LocationSection location={site.location} mapEmbed={mapEmbed} />
+
+  <ContactForm site={site} contactStatus={contactStatus} />
+
+  <Footer site={site} />
+</Base>

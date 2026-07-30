@@ -1,0 +1,79 @@
+---
+import Icon from '../Icon.astro';
+import Eyebrow from '../Eyebrow.astro';
+import Button from '../Button.astro';
+
+const { site, contactStatus } = Astro.props;
+---
+<section class="py-[clamp(3rem,8vw,6rem)] text-center text-white bg-primary bg-[radial-gradient(1200px_400px_at_50%_-10%,rgba(23,162,201,0.25),transparent)]" id="contact">
+  <div class="max-w-[640px] mx-auto">
+    <Eyebrow variant="accent" center><Icon name="mail" /> Contact</Eyebrow>
+    <h2 class="text-white text-[clamp(1.8rem,4vw,2.6rem)]">Let's talk</h2>
+    <p class="text-white/[0.9]">
+      Get in touch with {site.name} and we will get back to you shortly.
+    </p>
+    {contactStatus === '1' && (
+      <p
+        class="mt-4 px-[0.9rem] py-[0.7rem] rounded-xl text-[0.95rem] font-semibold bg-[rgba(159,242,205,0.2)] border border-[rgba(159,242,205,0.6)] text-[#d9fff0]"
+        role="status"
+      >
+        Thanks, your message has been sent. We will get back to you shortly.
+      </p>
+    )}
+    {contactStatus === '0' && (
+      <p
+        class="mt-4 px-[0.9rem] py-[0.7rem] rounded-xl text-[0.95rem] font-semibold bg-[rgba(255,188,188,0.2)] border border-[rgba(255,188,188,0.6)] text-[#ffe8e8]"
+        role="status"
+      >
+        Sorry, we could not send that message. Please try again or contact us directly.
+      </p>
+    )}
+    <form class="mt-[1.2rem] grid gap-[0.9rem] text-left" method="POST" action="/api/contact">
+      <label class="grid gap-[0.35rem] text-[0.9rem] font-semibold">
+        <span>Your name</span>
+        <input
+          class="w-full border border-white/[0.45] rounded-xl bg-white/[0.14] text-white px-[0.85rem] py-[0.75rem] font-[inherit] placeholder:text-white/[0.7] focus:outline-2 focus:outline-[rgba(233,185,73,0.95)] focus:outline-offset-1 focus:border-[rgba(233,185,73,0.95)]"
+          type="text"
+          name="name"
+          autocomplete="name"
+          maxlength="120"
+          required
+        />
+      </label>
+      <label class="grid gap-[0.35rem] text-[0.9rem] font-semibold">
+        <span>Email address</span>
+        <input
+          class="w-full border border-white/[0.45] rounded-xl bg-white/[0.14] text-white px-[0.85rem] py-[0.75rem] font-[inherit] placeholder:text-white/[0.7] focus:outline-2 focus:outline-[rgba(233,185,73,0.95)] focus:outline-offset-1 focus:border-[rgba(233,185,73,0.95)]"
+          type="email"
+          name="email"
+          autocomplete="email"
+          maxlength="254"
+          required
+        />
+      </label>
+      <label class="grid gap-[0.35rem] text-[0.9rem] font-semibold">
+        <span>Message</span>
+        <textarea
+          class="w-full border border-white/[0.45] rounded-xl bg-white/[0.14] text-white px-[0.85rem] py-[0.75rem] font-[inherit] placeholder:text-white/[0.7] focus:outline-2 focus:outline-[rgba(233,185,73,0.95)] focus:outline-offset-1 focus:border-[rgba(233,185,73,0.95)]"
+          name="message"
+          rows="5"
+          maxlength="3000"
+          required
+          placeholder="Tell us a bit about what you need."
+        ></textarea>
+      </label>
+      <input class="sr-only" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <Button variant="accent" type="submit">
+        <Icon name="mail" /> Send message
+      </Button>
+    </form>
+    <div class="flex flex-wrap justify-center gap-[0.8rem] mt-4 mb-[1.2rem]">
+      <Button variant="ghost" onHero href={`tel:${site.contact.phone.replace(/\s+/g, '')}`}>
+        <Icon name="phone" /> {site.contact.phone}
+      </Button>
+      <Button variant="ghost" onHero href={`mailto:${site.contact.email}`}>
+        <Icon name="mail" /> {site.contact.email}
+      </Button>
+    </div>
+  </div>
+</section>

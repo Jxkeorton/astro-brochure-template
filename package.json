@@ -1,0 +1,22 @@
+{
+  "name": "brochure-template",
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Reusable single-page Astro brochure site template",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/node": "^9.5.5",
+    "astro": "^5.0.0",
+    "resend": "^6.18.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "tailwindcss": "^4.3.3"
+  }
+}

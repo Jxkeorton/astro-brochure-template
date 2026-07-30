@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <rect width="1600" height="1000" fill="#f3e7d3"/>
+  <text x="50%" y="50%" text-anchor="middle" font-family="system-ui, sans-serif" font-size="38" fill="#1f2d33" opacity="0.75">
+    Replace with a second image (public/images/about.svg)
+  </text>
+</svg>

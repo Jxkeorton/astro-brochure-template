@@ -1,0 +1,18 @@
+---
+import Icon from '../Icon.astro';
+
+const { site } = Astro.props;
+---
+<footer class="bg-primary-darker text-white/[0.75] py-[2.2rem]">
+  <div class="mx-auto w-full max-w-maxw px-[clamp(1.1rem,4vw,2.5rem)] flex justify-between items-center flex-wrap gap-4">
+    <div>
+      <strong class="text-white font-head text-[1.1rem] inline-flex items-center gap-[0.4rem]">
+        <Icon name="spark" /> {site.name}
+      </strong>
+      <p class="mt-[0.3rem] text-[0.9rem]">{site.footer.tagline}</p>
+    </div>
+    <p class="mt-[0.3rem] text-[0.82rem]">
+      © {new Date().getFullYear()} {site.name} — All rights reserved.
+    </p>
+  </div>
+</footer>

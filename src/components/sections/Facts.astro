@@ -1,0 +1,24 @@
+---
+import Icon from '../Icon.astro';
+
+interface Props {
+  facts: { icon: string; label: string; detail: string }[];
+}
+
+const { facts } = Astro.props;
+---
+<section class="bg-primary-darker text-white">
+  <div class="mx-auto w-full max-w-maxw px-[clamp(1.1rem,4vw,2.5rem)] grid grid-cols-4 gap-[1.2rem] py-[1.6rem] max-[760px]:grid-cols-2">
+    {facts.map((f) => (
+      <div class="flex items-center gap-[0.8rem]">
+        <span class="grid place-items-center w-11 h-11 shrink-0 rounded-xl bg-white/[0.1] text-accent-2 text-[1.4rem]">
+          <Icon name={f.icon} />
+        </span>
+        <div>
+          <strong class="block text-base">{f.label}</strong>
+          <span class="text-[0.85rem] text-white/[0.7]">{f.detail}</span>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

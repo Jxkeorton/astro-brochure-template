@@ -1,0 +1,26 @@
+---
+import Icon from '../Icon.astro';
+
+interface Props {
+  siteName: string;
+  navLinks: { label: string; href: string }[];
+}
+
+const { siteName, navLinks } = Astro.props;
+---
+<header class="sticky top-0 z-50 bg-bg/[0.85] backdrop-blur-[10px] border-b border-border">
+  <div class="mx-auto w-full max-w-maxw px-[clamp(1.1rem,4vw,2.5rem)] flex items-center justify-between h-16">
+    <a
+      class="font-head font-bold text-[1.2rem] text-primary-darker no-underline inline-flex items-center gap-[0.4rem]"
+      href="#top"
+    >
+      <Icon name="spark" /> {siteName}
+    </a>
+    <nav class="flex items-center gap-[1.6rem]">
+      {navLinks.map((link) => (
+        <a class="max-[640px]:hidden text-text no-underline font-medium text-[0.95rem] hover:text-primary" href={link.href}>{link.label}</a>
+      ))}
+      <a class="bg-primary text-white px-4 py-2 rounded-full no-underline font-medium text-[0.95rem] hover:bg-primary-dark" href="#contact">Get in touch</a>
+    </nav>
+  </div>
+</header>

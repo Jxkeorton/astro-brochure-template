@@ -1,0 +1,20 @@
+---
+interface Props {
+  variant?: 'default' | 'accent';
+  center?: boolean;
+  class?: string;
+}
+
+const { variant = 'default', center = false, class: className = '' } = Astro.props;
+
+const colors: Record<'default' | 'accent', string> = {
+  default: 'text-accent',
+  accent: 'text-accent-2',
+};
+---
+
+<span
+  class={`inline-flex items-center gap-2 text-[0.78rem] font-bold tracking-[0.16em] uppercase mb-3 ${colors[variant]} ${center ? 'justify-center' : ''} ${className}`}
+>
+  <slot />
+</span>

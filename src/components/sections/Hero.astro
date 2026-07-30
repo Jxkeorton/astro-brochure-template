@@ -1,0 +1,27 @@
+---
+import Icon from '../Icon.astro';
+import Button from '../Button.astro';
+
+const { site } = Astro.props;
+---
+<section class="relative min-h-[min(88vh,760px)] flex items-end text-white overflow-hidden" id="top">
+  <div class="absolute inset-0">
+    <img
+      src={site.heroImage}
+      alt={`${site.name} — ${site.tagline}`}
+      class="w-full h-full object-cover object-[center_40%]"
+    />
+  </div>
+  <div class="absolute inset-0 bg-[linear-gradient(to_top,rgba(7,52,69,0.85)_0%,rgba(7,52,69,0.25)_45%,rgba(7,52,69,0.15)_100%)]"></div>
+  <div class="relative mx-auto w-full max-w-maxw px-[clamp(1.1rem,4vw,2.5rem)] pt-12 pb-[clamp(2.5rem,6vw,4.5rem)]">
+    <span class="inline-flex items-center gap-2 text-[0.82rem] font-semibold tracking-[0.12em] uppercase text-accent-2 mb-[0.8rem]">
+      <Icon name="spark" /> {site.heroBadge}
+    </span>
+    <h1 class="text-[clamp(2.6rem,8vw,5rem)] text-white m-0 mb-[0.2em] [text-shadow:0_2px_30px_rgba(0,0,0,0.35)]">{site.name}</h1>
+    <p class="text-[clamp(1.05rem,2.4vw,1.4rem)] max-w-[30ch] text-white/[0.92] mb-[1.6rem]">{site.tagline}</p>
+    <div class="flex flex-wrap gap-[0.8rem]">
+      <Button variant="accent" href="#contact">Get in touch</Button>
+      <Button variant="ghost" onHero href="#about">Learn more</Button>
+    </div>
+  </div>
+</section>
